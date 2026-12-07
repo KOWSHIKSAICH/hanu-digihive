@@ -11,6 +11,7 @@ button{color:inherit}
 img,svg{display:block;max-width:100%}
 ::selection{background:var(--accent);color:#090909}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .skip-link{position:fixed;z-index:3000;top:8px;left:8px;padding:10px 15px;background:var(--accent);color:#111;transform:translateY(-150%)}
 .skip-link:focus{transform:translateY(0)}
 .container{width:min(var(--container),calc(100% - 48px));margin-inline:auto}
@@ -240,4 +241,33 @@ a.contact-detail:hover{border-color:var(--line-gold)}
 @media(max-width:850px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.portfolio-grid{grid-template-columns:1fr}.portfolio-info{gap:8px;padding:14px}.portfolio-info h3{font-size:13px}}
 .intro-strip .intro-strip-inner{gap:0}
+@media(max-width:850px){.hero h1{font-size:clamp(44px,8vw,64px)}.section-heading h2,.about-content h2,.contact-content h2,.why-copy h2,.faq-heading h2{font-size:clamp(42px,7vw,52px)}}
+@media(max-width:520px){.hero h1{font-size:clamp(38px,11vw,48px);line-height:1.08}.section-heading h2,.about-content h2,.contact-content h2,.why-copy h2,.faq-heading h2{font-size:36px;line-height:1.12}.section-intro,.hero-description,.about-content>p,.contact-content>p,.why-copy>p,.faq-heading>p{font-size:14px}.form-group label{font-size:12px}.form-group input,.form-group select,.form-group textarea{font-size:16px}.footer-column>a{font-size:12px}.footer-bottom p,.footer-bottom a{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.js-ready .reveal{opacity:1;transform:none}.intro-strip-inner{width:100%;animation:none}.intro-strip-group{flex-wrap:wrap;justify-content:center;gap:8px;padding:0 18px}.intro-strip-group[aria-hidden=true]{display:none}.intro-strip p{white-space:normal}}
+
+/* Body content refinements; header styles remain unchanged. */
+.hero-description.company-description{
+  max-width:54ch;
+  color:#c8c4ba;
+  font-family:var(--font-body);
+  font-size:clamp(16px,1.25vw,18px);
+  font-weight:400;
+  line-height:1.8;
+  letter-spacing:normal;
+  text-align:left;
+  overflow-wrap:break-word;
+}
+.company-description strong{color:var(--text);font-weight:700}
+main :is(.hero-content,.about-content,.why-copy,.faq-heading,.contact-content,.contact-form-card){min-width:0}
+main :is(.section-intro,.about-content>p,.contact-content>p,.why-copy>p,.faq-heading>p){font-size:clamp(15px,1.2vw,16px);line-height:1.85}
+main :is(.service-card p,.why-item p,.process-card p,.faq-item p){font-size:14px;line-height:1.8}
+main :is(.form-heading p,.consent-row,.form-disclaimer,.form-status,.portfolio-disclaimer){font-size:12px;line-height:1.75}
+main :is(.form-group input,.form-group select,.form-group textarea){font-size:16px}
+main :is(.service-link,.text-link,.quick-link,.form-whatsapp){min-height:44px;align-content:center}
+main .portfolio-disclaimer{color:var(--muted)}
+main .intro-strip:hover .intro-strip-inner{animation-play-state:paused}
+@media(max-width:520px){
+  .hero-description.company-description{max-width:100%;line-height:1.75}
+  main .hero h1{font-size:clamp(32px,9.2vw,48px);letter-spacing:-1.8px}
+  main .contact-quick-links{gap:8px 17px}
+}

@@ -142,6 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (contactForm && formStatus) {
     contactForm.addEventListener("submit", async event => {
       event.preventDefault();
+      if (contactForm.getAttribute("aria-busy") === "true") return;
       formStatus.className = "form-status";
       formStatus.textContent = "";
 
@@ -176,6 +177,9 @@ document.addEventListener("DOMContentLoaded", () => {
         consent: "Yes"
       };
 
+      contactForm.setAttribute("aria-busy", "true");
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 20000);
       if (submitButton) {
         submitButton.disabled = true;
         submitButton.textContent = "Sending enquiry…";
@@ -183,12 +187,13 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         const response = await fetch(endpoint, {
           method: "POST",
+          signal: controller.signal,
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(payload)
         });
         let result = {};
         try { result = await response.json(); } catch (_) {}
-        if (!response.ok || result.success === "false" || result.success === false) {
+        if (!response.ok || (result.success !== "true" && result.success !== true)) {
           throw new Error("The form service did not accept the submission.");
         }
         formStatus.classList.add("success");
@@ -199,6 +204,8 @@ document.addEventListener("DOMContentLoaded", () => {
         formStatus.classList.add("error");
         formStatus.textContent = "We couldn’t confirm delivery. Please use the WhatsApp link below or email info@hanudigihive.com directly. If this is the first submission, activate FormSubmit from the confirmation email.";
       } finally {
+        window.clearTimeout(timeout);
+        contactForm.removeAttribute("aria-busy");
         if (submitButton) {
           submitButton.disabled = false;
           submitButton.innerHTML = 'Send Enquiry <span aria-hidden="true">↗</span>';
