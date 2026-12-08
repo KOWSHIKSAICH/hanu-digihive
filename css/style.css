@@ -1,4 +1,4 @@
-/* HANU DIGIHIVE — responsive agency website */
+/* HANU DIGIHIVE — responsive agency styles */
 :root{--bg:#080808;--bg-soft:#101010;--bg-card:#111;--bg-hover:#191713;--text:#f5f3ed;--muted:#aaa69b;--muted-2:#77736a;--accent:#f4b942;--accent-2:#f07824;--line:rgba(255,255,255,.11);--line-gold:rgba(244,185,66,.32);--font-heading:"Manrope",sans-serif;--font-body:"DM Sans",sans-serif;--container:1200px;--shadow:0 24px 80px rgba(0,0,0,.45)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:100px}

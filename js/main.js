@@ -163,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
        */
       const endpoint = "https://formsubmit.co/ajax/info@hanudigihive.com";
       const payload = {
-        _subject: `Website enquiry — ${d.service}`,
+        _subject: `Service enquiry — ${d.service}`,
         _template: "table",
         _captcha: "true",
         name: d.name,
